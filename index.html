@@ -1,0 +1,566 @@
+description" content="Portfolio Kỹ thuật số: Giới thiệu, 6 bài dự án, tổng kết và liên hệ." />
+
+  <style>
+    :root{
+      --bg:#f6f7f8;
+      --card:#ffffff;
+      --text:#111827;
+      --muted:#6b7280;
+      --brand:#166534;
+      --brand2:#16a34a;
+      --line:#e5e7eb;
+      --shadow: 0 10px 30px rgba(17,24,39,.08);
+      --radius:16px;
+      --max:1050px;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:var(--sans);
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 20% -10%, rgba(22,163,74,.15), transparent 60%),
+        radial-gradient(900px 500px at 90% 10%, rgba(20,184,166,.12), transparent 55%),
+        var(--bg);
+    }
+
+    a{color:inherit}
+    .container{max-width:var(--max); margin:0 auto; padding:24px;}
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+    }
+
+    /* NAV */
+    .nav{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(10px);
+      background: rgba(246,247,248,.75);
+      border-bottom:1px solid rgba(229,231,235,.85);
+    }
+    .nav .inner{
+      max-width:var(--max);
+      margin:0 auto;
+      padding:12px 24px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      text-decoration:none; font-weight:900;
+    }
+    .logo{
+      width:34px; height:34px;
+      border-radius:12px;
+      background:linear-gradient(135deg, var(--brand), var(--brand2));
+      box-shadow:0 10px 20px rgba(22,163,74,.25);
+      flex:0 0 auto;
+    }
+    .links{
+      display:flex; flex-wrap:wrap; gap:10px;
+      align-items:center; justify-content:flex-end;
+    }
+    .links a{
+      text-decoration:none;
+      font-weight:700;
+      padding:8px 10px;
+      border-radius:10px;
+    }
+    .links a:hover{background: rgba(22,163,74,.10)}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      padding:10px 14px;
+      border-radius:12px;
+      border:1px solid rgba(22,163,74,.35);
+      background: rgba(22,163,74,.08);
+      font-weight:800;
+      text-decoration:none;
+    }
+
+    /* HERO */
+    header.hero{padding:28px 0 10px;}
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:16px;
+      align-items:stretch;
+    }
+    @media (max-width: 900px){ .hero-grid{grid-template-columns:1fr;} }
+
+    .hero-card{padding:20px; position:relative; overflow:hidden;}
+    .hero-card::after{
+      content:"";
+      position:absolute; inset:-80px -80px auto auto;
+      width:220px; height:220px; border-radius:999px;
+      background: radial-gradient(circle at 30% 30%, rgba(22,163,74,.25), transparent 60%);
+      transform: rotate(15deg);
+      pointer-events:none;
+    }
+    .kicker{
+      display:inline-flex; align-items:center; gap:8px;
+      color:var(--brand);
+      background: rgba(22,163,74,.10);
+      border:1px solid rgba(22,163,74,.20);
+      padding:6px 10px;
+      border-radius:999px;
+      font-weight:800;
+      font-size:13px;
+    }
+    h1{margin:12px 0 8px; font-size:34px; line-height:1.15;}
+    p{margin:0; color:var(--muted); line-height:1.65;}
+    .hero-actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:14px;}
+    .mini{padding:16px;}
+    .mini h3{margin:0 0 10px; font-size:14px;}
+    .mini ul{margin:0; padding-left:18px; color:var(--muted); line-height:1.6;}
+
+    /* SECTIONS */
+    section{padding:16px 0;}
+    .section-title{
+      display:flex; align-items:flex-end; justify-content:space-between; gap:10px;
+      margin:18px 0 12px;
+    }
+    .section-title h2{margin:0; font-size:22px;}
+    .tag{
+      font-family:var(--mono);
+      font-size:12px;
+      color:var(--brand);
+      background: rgba(22,163,74,.10);
+      border:1px solid rgba(22,163,74,.20);
+      padding:6px 10px;
+      border-radius:999px;
+      white-space:nowrap;
+    }
+    .content-card{padding:18px;}
+
+    /* PROJECTS */
+    .projects{display:grid; gap:12px;}
+    details.project{
+      border:1px solid var(--line);
+      border-radius:16px;
+      background:#fff;
+      overflow:hidden;
+    }
+    details.project[open]{box-shadow:var(--shadow);}
+    summary{
+      cursor:pointer;
+      list-style:none;
+      padding:14px 16px;
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+    }
+    summary::-webkit-details-marker{display:none;}
+    .proj-left{display:flex; align-items:center; gap:12px;}
+    .pill{
+      width:34px; height:34px;
+      border-radius:12px;
+      background: rgba(22,163,74,.10);
+      border:1px solid rgba(22,163,74,.20);
+      display:flex; align-items:center; justify-content:center;
+      font-weight:900;
+      color:var(--brand);
+      flex:0 0 auto;
+    }
+    .proj-title{font-weight:900;}
+    .proj-sub{font-size:13px; color:var(--muted); margin-top:2px;}
+    .chev{color:var(--muted); font-weight:900;}
+    .proj-body{padding:0 16px 16px; border-top:1px solid var(--line);}
+    .cols{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px;}
+    @media (max-width: 900px){ .cols{grid-template-columns:1fr;} }
+
+    .box{
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:12px;
+      background: rgba(249,250,251,.65);
+    }
+    .box h4{margin:0 0 8px; font-size:14px;}
+    .box p,.box li{color:var(--muted); line-height:1.6;}
+    .box ul{margin:0; padding-left:18px;}
+    .links-list{display:flex; flex-wrap:wrap; gap:10px; margin-top:10px;}
+    .chip{
+      display:inline-flex; gap:8px; align-items:center;
+      padding:8px 10px;
+      border-radius:999px;
+      border:1px solid rgba(17,24,39,.12);
+      background:#fff;
+      text-decoration:none;
+      font-weight:800;
+      font-size:13px;
+    }
+
+    footer{padding:24px 0 40px; color:var(--muted); text-align:center;}
+    .top{
+      position:fixed;
+      right:16px; bottom:16px;
+      opacity:.9;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="nav">
+    <div class="inner">
+      <a class="brand" href="#top">
+        <span class="logo" aria-hidden="true"></span>
+        <span>Portfolio Kỹ thuật số</span>
+      </a>
+      <div class="links">
+        <a href="#gioi-thieu">Giới thiệu</a>
+        <a href="#du-an">Dự án</a>
+        <a href="#tong-ket">Tổng kết</a>
+        <a class="btn" href="#lien-he">Liên hệ</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="top" class="container">
+    <!-- HERO -->
+    <header class="hero">
+      <div class="hero-grid">
+        <div class="card hero-card">
+          <div class="kicker">Bài tập dự án cá nhân (Portfolio)</div>
+          <h1>[Nguyễn Tuấn Hiệp ] — Portfolio Kỹ thuật số</h1>
+          <p>
+            [Tóm tắt kiến thức đã học trong "Nhập môn Công nghệ số và Ứng dụng trí tuệ nhân tạo".]
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn" href="#du-an">Xem 6 bài</a>
+            <a class="btn" href="#tong-ket" style="border-color:rgba(17,24,39,.15); background:rgba(17,24,39,.04);">Xem tổng kết</a>
+          </div>
+        </div>
+
+        <div class="card mini">
+          <h3>Mục tiêu Portfolio</h3>
+          <ul>
+            <li>[Tổng hợp và thể hiện kiến thức, kỹ năng đã học được ]</li>
+            <li>[Là công cụ hữu ích để showcase năng lực bản thân]</li>
+            <li>[Đúc kết kinh nghiệm và bài học từ các dự án]</li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <!-- GIỚI THIỆU -->
+    <section id="gioi-thieu">
+      <div class="section-title">
+        <h2>Trang Giới thiệu</h2>
+        <div class="tag">#gioi_thieu</div>
+      </div>
+
+      <div class="card content-card">
+        <p><strong>Họ tên:</strong> Nguyễn Tuấn Hiệp </p>
+        <p><strong>Ngành/Lớp:</strong> Tự động hóa và tin học</p>
+        <p><strong>Sở thích:</strong> Lập trình, đọc sách, xem phim</p>
+        <p><strong>Mục tiêu học tập & định hướng:</strong> Mục tiêu của tôi là không ngừng nâng cao kiến thức chuyên môn, rèn luyện tư duy logic và khả năng tự học để đạt kết quả tốt trong học tập. Tôi định hướng tập trung vào việc nắm vững kiến thức nền tảng, đặc biệt là các môn học liên quan đến ngành học của mình. Bên cạnh đó, tôi sẽ chủ động tìm hiểu các công nghệ mới, tham gia các dự án thực hành để phát triển kỹ năng nghề nghiệp. Tôi cũng đặt mục tiêu cải thiện trình độ ngoại ngữ và kỹ năng mềm nhằm đáp ứng yêu cầu của môi trường làm việc hiện đại. Trong tương lai, tôi mong muốn trở thành một người có chuyên môn vững vàng, sáng tạo và có khả năng đóng góp tích cực cho xã hội.</p>
+        <p><strong>Mục tiêu của Portfolio:</strong> Portfolio cá nhân được xây dựng nhằm giới thiệu bản thân, trình độ học vấn, kỹ năng và những thành tích nổi bật đã đạt được. Đây là nơi tổng hợp các dự án, chứng chỉ và kinh nghiệm để thể hiện năng lực thực tế cũng như quá trình phát triển của bản thân. Portfolio giúp tạo ấn tượng chuyên nghiệp với nhà tuyển dụng, giảng viên hoặc đối tác, đồng thời hỗ trợ định hướng và theo dõi mục tiêu học tập, nghề nghiệp trong tương lai.</p>
+      </div>
+    </section>
+
+    <!-- DỰ ÁN -->
+    <section id="du-an">
+      <div class="section-title">
+        <h2>Trang Dự án (6 bài)</h2>
+        <div class="tag">#du_an</div>
+      </div>
+
+      <div class="projects">
+        <!-- Bài 1 -->
+        <details class="project" open>
+          <summary>
+            <div class="proj-left">
+              <div class="pill">1</div>
+              <div>
+                <div class="proj-title">Bài 1 — Thao tác cơ bản với tệp tin và thư mục</div>
+                <div class="proj-sub">Cấu trúc thư mục + quy tắc đặt tên + ảnh minh họa</div>
+              </div>
+            </div>
+            <div class="chev">⌄</div>
+          </summary>
+          <div class="proj-body">
+            <div class="cols" style="grid-template-columns: 1fr;">
+              <div class="box">
+                <h4>Mục tiêu và chuẩn đầu ra</h4>
+                <li>Giúp sinh viên năm nhất hiểu rõ cấu hình máy tính (CPU, RAM, ổ cứng, hệ 
+điều hành) để tự tin chọn mua và "bắt bệnh" máy tính cơ bản.</li>
+                <li>Sử dụng thành thạo hệ điều hành để quản lý tệp tin/thư mục; hiểu nguyên lý 
+hoạt động của Wi-Fi, Bluetooth để duy trì kết nối ổn định. </li>
+                <li>Làm chủ các công cụ văn phòng thiết yếu (Word, Excel, PowerPoint) phục vụ 
+việc làm báo cáo, thuyết trình. </li>
+                <li>Hình thành nhận thức về bảo mật như cài đặt phần mềm an toàn, cập nhật 
+hệ thống định kỳ. </li>
+                <h4 style="margin-top:10px;">Đóng góp chuẩn đâu ra</h4>
+                <ul>
+                  <p> Đóng góp trực tiếp vào CLO1 (Kiến thức nền tảng), CLO2 
+(Kỹ năng thực hành), và CLO5 (Thái độ chuyên nghiệp và trách nhiệm).</p>
+                </ul>
+              </div>
+              
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- Bài 2 -->
+        <details class="project">
+          <summary>
+            <div class="proj-left">
+              <div class="pill">2</div>
+              <div>
+                <div class="proj-title">Bài 2 — Tìm kiếm và đánh giá thông tin học thuật</div>
+                <div class="proj-sub">Từ khóa nâng cao + bảng đánh giá nguồn</div>
+              </div>
+            </div>
+            <div class="chev">⌄</div>
+          </summary>
+          <div class="proj-body">
+            <div class="cols" style="grid-template-columns: 1fr;">
+              <div class="box">
+                <h4>Mục tiêu bài học</h4>
+                <p> Phân biệt dữ liệu - thông tin - tri thức; nắm vững phương pháp 
+quản lý, lưu trữ dữ liệu khoa học, an toàn qua đám mây; sử dụng thành thạo chiến 
+lược tìm kiếm (bao gồm ứng dụng AI cơ bản) để khai thác thông tin; đánh giá thông 
+tin phản biện; áp dụng các nguyên tắc đạo đức và pháp luật (bản quyền, trích dẫn).</p>
+                <h4 style="margin-top:10px;">Quy trình thực hiện</h4>
+                <p>Chia thành 4 nhóm</p>
+                <ul>
+                  <li> Dữ liệu, thông tin và tri thức trong môi trường số (mối liên hệ và vai trò của 
+Big Data). </li>
+                  <li>Tổ chức, quản lý và lưu trữ dữ liệu, thông tin (thư mục, đám mây, sao lưu).</li>
+                  <li> Kỹ năng tìm kiếm và khai thác thông tin (chiến lược tìm kiếm trên Internet, 
+                  <li>Đánh giá và sử dụng thông tin có trách nhiệm (tiêu chí đánh giá độ tin cậy, 
+tránh đạo văn)Nhiệm vụ học tập: Xem 04 video bài giảng Đọc tài liệu 
+"Chuong 2.Thảo luận trên diễn đàn (áp dụng 5 tiêu chí CRAAP) Trả lời 15 
+câu hỏi trắc nghiệm.</li>
+                </ul>
+              
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- Bài 3 -->
+        <details class="project">
+          <summary>
+            <div class="proj-left">
+              <div class="pill">3</div>
+              <div>
+                <div class="proj-title">Bài 3 — Viết Prompt hiệu quả cho tác vụ học tập</div>
+                <div class="proj-sub">So sánh prompt ban đầu vs cải tiến + kết quả AI</div>
+              </div>
+            </div>
+            <div class="chev">⌄</div>
+          </summary>
+          <div class="proj-body">
+            <div class="cols" style="grid-template-columns: 1fr;">
+              <div class="box">
+                <h4>Mục tiêu bài học</h4>
+                <p>Hiểu rõ khái niệm và lịch sử phát triển AI (AI, ML, DL, GenAI); 
+đánh giá vai trò, cơ hội và thách thức của AI; nắm vững nguyên lý hoạt động và kỹ 
+thuật viết prompt hiệu quả; thực hành so sánh các công cụ AI phổ biến; nhận diện 
+các vấn đề đạo đức, liêm chính học thuật khi dùng AI.</p>
+                <h4 style="margin-top:10px;">Nội dung chính</h4>
+                <p>Chia thành 4 nhóm</p>
+                <ul>
+                  <li>Giới thiệu về Trí tuệ nhân tạo (AI).</li>
+                  <li>AI và vấn đề phát triển năng lực số cho người học.</li>
+                  <li>Nguyên lý làm việc và kỹ thuật viết prompt hiệu quả (Prompt Engineering). 
+</li>
+                  <li>Thực hành với các công cụ AI thông dụng (ChatGPT, Gemini, Copilot...). .</li>
+                </ul>
+                <h4 style="margin-top:10px;">Nhiệm vụ học tập</h4>
+                <li> Xem 04 video bài giảng  </li>
+                <li>Đọc tài liệu "Chương 3" Thảo luận trên diễn đàn về tình huống đạo đức khi sử 
+dụng AI Trả lời 15 câu hỏi trắc nghiệm. </li>
+             
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- Bài 4 -->
+        <details class="project">
+          <summary>
+            <div class="proj-left">
+              <div class="pill">4</div>
+              <div>
+                <div class="proj-title">Bài 4 — Sử dụng công cụ hợp tác trực tuyến cho dự án nhóm</div>
+                <div class="proj-sub">Công cụ + vai trò + minh chứng làm việc nhóm</div>
+              </div>
+            </div>
+            <div class="chev">⌄</div>
+          </summary>
+          <div class="proj-body">
+            <div class="cols" style="grid-template-columns: 1fr;">
+              <div class="box">
+                <h4>Mục tiêu bài học</h4>
+                <p>Nhận diện và phòng tránh nguy cơ an ninh mạng, bảo vệ thông 
+tin cá nhân và thiết bị số; trình bày các nguyên tắc sức khỏe, an sinh số và trách 
+nhiệm công dân số; định nghĩa, phân biệt các hình thức vi phạm liêm chính học thuật 
+(đặc biệt là đạo văn); phân tích các vấn đề đạo đức, trách nhiệm pháp lý khi dùng 
+GenAI theo luật Việt Nam. </p>
+                <h4 style="margin-top:10px;">Nội dung chính</h4>
+                <p>Chia thành 4 nhóm</p>
+                <ul>
+                  <li> An toàn thông tin cá nhân và bảo vệ thiết bị.</li>
+                  <li>An toàn, sức khỏe và trách nhiệm trong môi trường số.</li>
+                  <li>Liêm chính học thuật và phòng chống đạo văn. </li>
+                  <li>Đạo đức, trách nhiệm và pháp luật khi sử dụng AI và nội dung số. </li>
+                </ul>
+                <h4 style="margin-top:10px;">Nhiệm vụ học tập</h4>
+                <li>  Xem 04 video bài giảng Đọc tài liệu "Chuong 6.pdf"    </li>
+                <li>Thảo luận diễn đàn (phân tích tình huống email lừa đảo) Trả lời 15 câu hỏi trắc 
+nghiệm.  </li>
+              </div>
+              
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- Bài 5 -->
+        <details class="project">
+          <summary>
+            <div class="proj-left">
+              <div class="pill">5</div>
+              <div>
+                <div class="proj-title">Bài 5 — Sử dụng AI tạo sinh để hỗ trợ sáng tạo nội dung</div>
+                <div class="proj-sub">Sản phẩm nội dung số hoàn thiện (ảnh/video/bài viết)</div>
+              </div>
+            </div>
+            <div class="chev">⌄</div>
+          </summary>
+          <div class="proj-body">
+            <div class="cols" style="grid-template-columns: 1fr;">
+              <div class="box">
+                <h4>Mục tiêu bài học (Khối ngành Kinh tế và Luật):</h4>
+                <p>Định nghĩa và giải thích các 
+nguyên tắc cốt lõi của AI trong tài chính, marketing, dịch vụ pháp lý; nhận biết và mô 
+tả các công cụ AI dùng để phân tích dữ liệu, sáng tạo nội dung, tự động hóa; thực 
+hiện các tác vụ cơ bản bằng công cụ AI; phân tích hàm ý đạo đức và tác động của AI 
+đến sự nghiệp tương lai. </p>
+                <h4 style="margin-top:10px;">Nội dung chính:</h4>
+                <p>Chia thành 3 nhóm</p>
+                <uli>
+                  <li> Khai thác dữ liệu và thông tin kinh tế - luật (phân tích thị trường, dự báo xu 
+hướng, tra cứu văn bản pháp luật, án lệ). </li>
+                  <li>Sáng tạo nội dung số và hỗ trợ nghiệp vụ (báo cáo kinh doanh, kế hoạch 
+marketing, soạn thảo văn bản pháp lý cơ bản, thư tín thương mại). </li>
+                  <li>Xử lý công việc, tự động hóa và các vấn đề đạo đức (quản lý khách hàng, 
+chatbot tư vấn pháp lý, các ranh giới đạo đức, xã hội). </li>
+                </ul>
+                <h4 style="margin-top:10px;">Nhiệm vụ học tập: </h4>
+                <li>Xem 03 video bài giảng Đọc tài liệu "Chuong 7D full.pdf" Tham 
+gia hoạt động thực hành (Bài tập 2: Sử dụng AI để tạo chiến dịch marketing mini và 
+chia sẻ bản trình bày ngắn)     </li>
+                  <li>Trả lời 15 câu hỏi trắc nghiệm. </li>
+              </div>
+              
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- Bài 6 -->
+        <details class="project">
+          <summary>
+            <div class="proj-left">
+              <div class="pill">6</div>
+              <div>
+                <div class="proj-title">Bài 6 — Sử dụng AI có trách nhiệm trong học tập và nghiên cứu</div>
+                <div class="proj-sub">Nguyên tắc cá nhân + ví dụ áp dụng</div>
+              </div>
+            </div>
+            <div class="chev">⌄</div>
+          </summary>
+          <div class="proj-body">
+            <div class="cols" style="grid-template-columns: 1fr;">
+              <div class="box">
+                <h4>Mục tiêu bài học (Chuẩn đầu ra)</h4>
+                <ul>
+                  <li><strong>Năng lực bảo mật:</strong> Nhận diện, phân tích được các nguy cơ an ninh mạng phổ biến. 
+Từ đó biết cách áp dụng các biện pháp thực hành tốt nhất (best practices) để bảo vệ 
+thông tin cá nhân và hệ thống các thiết bị số của mình.</li>
+                  <li><strong>Năng lực sống an sinh số:</strong> Trình bày và thực hành được các nguyên tắc về sức 
+khỏe, an sinh số (digital wellbeing). Hình thành ý thức, trách nhiệm của một công 
+dân số đối với cộng đồng và môi trường xung quanh. </li>
+                  <li>Năng lực liêm chính học thuật: Định nghĩa và phân biệt rõ ràng các hình thức vi 
+phạm liêm chính học thuật phổ biến hiện nay, đặc biệt là hành vi đạo văn. Sinh viên 
+sẽ áp dụng thành thạo các kỹ năng trích dẫn nguồn và diễn giải văn bản 
+(paraphrasing) đúng quy chuẩn để phòng tránh vi phạm.</li>
+                  <li><strong>Năng lực làm chủ đạo đức công nghệ:</strong> Phân tích được các vấn đề phức tạp về 
+đạo đức và trách nhiệm khi sử dụng Trí tuệ nhân tạo tạo sinh (Generative AI). Đồng 
+thời, biết cách áp dụng các hướng dẫn để sử dụng AI một cách có trách nhiệm và 
+tuân thủ tuyệt đối các quy định pháp luật cơ bản của Việt Nam.</li>
+
+                </ul>
+                <h4>Hệ thống nhiệm vụ học tập bắt buộc</h4>
+                    <p>Để hoàn thành xuất sắc chương học và đạt được các chuẩn đầu ra, sinh viên cần thực hiện 
+đầy đủ chuỗi 4 nhiệm vụ theo lộ trình sau:</p>
+                    <li>Sinh viên phải theo dõi đầy đủ 04 video ngắn tương ứng trực tiếp với 4 nhóm 
+nội dung chính đã nêu ở trên.  </li>
+                    <li>Nghiên cứu kỹ tập tin tài liệu đính kèm có tên "Chuong 6.pdf" </li>
+                    <li>Yêu cầu tư duy: Sau khi đọc xong, sinh viên cần trả lời được câu hỏi cốt lõi: 
+Có hay không sự khác biệt giữa nội dung video và nội dung tài liệu đọc đính 
+kèm? Khác biệt lớn nhất nằm ở chỗ nào? </li>
+                    <li>Sinh viên bắt buộc phải truy cập và tham gia hoạt động thảo luận tương tác trên diễn đàn</li>
+                    <li>Yêu cầu thực hành: Cùng nhóm học tập tiến hành phân tích một tình huống 
+cụ thể về "Email lừa đảo" (Phishing email) trong mục "Hoạt động học tập 
+6.1", chỉ ra các dấu hiệu đáng ngờ và đề xuất cách xử lý an toàn. </li>
+                    <li>Hoàn thành bài kiểm tra trắc nghiệm khách quan gồm 15 câu hỏi tổng hợp 
+sau khi đã xem xong toàn bộ video và nghiên cứu kỹ tài liệu đọc đính kèm.</li>
+              </div>
+             
+              </div>
+            </div>
+          </div>
+        </details>
+
+      </div>
+    </section>
+
+    <!-- TỔNG KẾT -->
+    <section id="tong-ket">
+      <div class="section-title">
+        <h2>Trang Tổng kết</h2>
+        <div class="tag">#tong_ket</div>
+      </div>
+
+      <div class="card content-card">
+        <p><strong>Trải nghiệm & cảm nhận:</strong> Trong quá trình xây dựng Portfolio cá nhân, tôi đã có cơ hội nhìn lại toàn bộ quá trình học tập, rèn luyện và những thành tích mà mình đã đạt được. Việc thu thập, chọn lọc và sắp xếp thông tin giúp tôi nhận thức rõ hơn về năng lực, sở trường cũng như những điểm cần cải thiện của bản thân. Bên cạnh đó, tôi học được cách trình bày nội dung một cách khoa học, logic và chuyên nghiệp hơn. Quá trình này cũng giúp tôi xác định rõ mục tiêu học tập và định hướng nghề nghiệp trong tương lai. Mặc dù gặp một số khó khăn trong việc tổng hợp và thiết kế nội dung, tôi đã rèn luyện được tính cẩn thận, kiên trì và khả năng tự đánh giá bản thân. Sau khi hoàn thành Portfolio, tôi cảm thấy tự tin hơn khi giới thiệu về bản thân và những kết quả mình đã đạt được. Đây là một trải nghiệm ý nghĩa, mang lại nhiều bài học hữu ích cho quá trình học tập và phát triển sau này.</p>
+        <p><strong>Kỹ năng/kiến thức học được:</strong> </p>
+        <ui>
+          <li>Biết cách tổng hợp, chọn lọc và sắp xếp thông tin một cách khoa học, logic.</li>
+          <li>Hiểu rõ hơn về năng lực, thành tích và quá trình phát triển của bản thân.</li>
+          <li>Nâng cao kỹ năng sử dụng các công cụ soạn thảo, thiết kế và trình bày tài liệu.</li>
+          <li>Rèn luyện kỹ năng tự đánh giá bản thân và xác định điểm mạnh, điểm yếu.</li>  
+          <li>Phát triển kỹ năng quản lý thời gian và lập kế hoạch để hoàn thành công việc đúng tiến độ.</li>
+          <li>Học cách xây dựng hình ảnh cá nhân một cách chuyên nghiệp và ấn tượng.</li>
+          <li>Cải thiện kỹ năng trình bày, diễn đạt và truyền tải thông tin hiệu quả.</li>
+          <li>Nâng cao khả năng định hướng mục tiêu học tập và nghề nghiệp trong tương lai.</li>
+      
+        </ui>
+        <p><strong>Điểm tâm đắc:</strong> Điều tôi tâm đắc nhất khi thực hiện Portfolio cá nhân là có cơ hội nhìn lại toàn bộ quá trình học tập, rèn luyện và những thành quả mà mình đã đạt được. Thông qua đó, tôi nhận ra những điểm mạnh cần tiếp tục phát huy cũng như những hạn chế cần khắc phục trong tương lai. Việc xây dựng Portfolio giúp tôi hiểu rõ hơn về bản thân, mục tiêu học tập và định hướng nghề nghiệp của mình. Bên cạnh đó, tôi học được cách trình bày thông tin một cách khoa học, chuyên nghiệp và tạo được dấu ấn cá nhân. Sau khi hoàn thành, tôi cảm thấy tự tin hơn khi giới thiệu về năng lực, kinh nghiệm và thành tích của bản thân trước người khác. Đây là một trải nghiệm ý nghĩa, giúp tôi có thêm động lực để tiếp tục học tập và phát triển trong tương lai.</p>
+        <p><strong>Thách thức gặp phải:</strong> Trong quá trình thực hiện Portfolio cá nhân, tôi gặp một số khó khăn trong việc thu thập, chọn lọc và sắp xếp thông tin sao cho đầy đủ nhưng vẫn ngắn gọn, dễ hiểu. Bên cạnh đó, việc thiết kế bố cục hợp lý và trình bày nội dung một cách chuyên nghiệp cũng đòi hỏi nhiều thời gian và sự tỉ mỉ. Tôi còn gặp khó khăn khi đánh giá khách quan về năng lực và thành tích của bản thân để đưa vào Portfolio. Ngoài ra, việc cân bằng giữa nội dung và hình thức nhằm tạo sự hấp dẫn cho người xem là một thách thức không nhỏ. Tuy nhiên, những khó khăn này đã giúp tôi rèn luyện tính kiên trì, khả năng tổ chức công việc và kỹ năng tự đánh giá bản thân.</p>
+      </div>
+    </section>
+
+   
+
+    <footer>© <span id="year"></span> Nguyễn Tuấn Hiệp • Portfolio Kỹ thuật số</footer>
+  </main>
+
+  <a class="btn top" href="#top">↑ Lên đầu</a>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html> 
